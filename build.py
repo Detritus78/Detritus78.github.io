@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Project ACX website (Detritus78.github.io): turns the join guide's page source into a standalone page.
+"""Project ACX website (Detritus78.github.io): turns page sources (the join guide, the kill task list) into standalone pages.
 
 The source is ~/Work/ac/wiki-drafts/acx-join-guide.html, which is also the claude.ai preview: a page body without
 <html>/<head>, as the artifact host adds those. This wraps it in a full document at join/index.html. Run it after
@@ -9,15 +9,20 @@ editing the source, then commit and push.
 """
 import pathlib
 
-SOURCE = pathlib.Path.home() / "Work/ac/wiki-drafts/acx-join-guide.html"
-OUT = pathlib.Path(__file__).resolve().parent / "join/index.html"
+HERE = pathlib.Path(__file__).resolve().parent
+DRAFTS = pathlib.Path.home() / "Work/ac/wiki-drafts"
+# (source page body, output, where the body starts)
+PAGES = [
+    (DRAFTS / "acx-join-guide.html", HERE / "join/index.html", '<div class="page">'),
+    (DRAFTS / "acx-kill-tasks.html", HERE / "kill-tasks/index.html", '<h1>'),   # 2026-11-29: the kill task list
+]
 
-page = SOURCE.read_text()
-cut = page.index('<div class="page">')
-head, body = page[:cut].rstrip(), page[cut:].strip()
-
-OUT.parent.mkdir(exist_ok=True)
-OUT.write_text(f"""<!doctype html>
+for source, out, marker in PAGES:
+    page = source.read_text()
+    cut = page.index(marker)
+    head, body = page[:cut].rstrip(), page[cut:].strip()
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,4 +35,4 @@ OUT.write_text(f"""<!doctype html>
 </body>
 </html>
 """)
-print(f"wrote {OUT}")
+    print("wrote", out.relative_to(HERE))
