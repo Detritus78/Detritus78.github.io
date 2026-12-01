@@ -6,7 +6,7 @@ Crater Lake Village and other towns as landmarks, which only administrators see.
 To use it, close Pyreal, open `worlds.json` in Pyreal's settings folder (Windows `%APPDATA%\Pyreal`, Linux
 `~/.config/pyreal`), and add this line to your Project ACX world:
 
-    "status_url": "https://detritus78.github.io/pyreal/status.json",
+    "status_url": "https://detritus78.github.io/pyreal/status",
 
 Pyreal reads the list each time you enter the world.
 
