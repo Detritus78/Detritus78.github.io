@@ -1,7 +1,7 @@
 # Project ACX website
 
-Served at https://detritus78.github.io/ by GitHub Pages.
+Project ACX is a private Asheron's Call server.
 
-- `join/`: how to install AC:Unreal and connect to Project ACX. Built from the page source by `build.py`.
-- `pyreal/`: map places for the Pyreal client (towns its own list hides from players); see `pyreal/README.md`.
-- Server source code: https://github.com/Detritus78/Project-ACX
+- **[How to join](https://detritus78.github.io/join/)**
+- **[Kill tasks](https://detritus78.github.io/kill-tasks/)**: every kill-count quest, who gives it and what it pays
+- **[Server source code](https://github.com/Detritus78/Project-ACX)**
