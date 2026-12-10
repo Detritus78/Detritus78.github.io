@@ -118,41 +118,97 @@ code {
 .trouble dd { margin: .15rem 0 0; color: var(--muted); }
 footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .9rem; color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) { .copy { transition: color .15s, border-color .15s; } }
+
+.picker { display: grid; gap: 1rem; }
+.clients { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+.client { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; cursor: pointer; display: grid; align-content: start; gap: .15rem; }
+.client:hover { border-color: var(--accent); }
+.client[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.client .tag { font-size: .82rem; font-weight: 700; color: var(--gold); }
+.client .cname { font: 400 1.45rem/1.2 var(--font-display); }
+.client .by, .client .creq { font-size: .88rem; color: var(--muted); }
+.client .cdesc { font-size: .95rem; line-height: 1.45; margin: .45rem 0; }
+.client .creq { margin-top: auto; }
+.client .facts { display: grid; grid-template-columns: auto 1fr; gap: 0 .75rem; font-size: .88rem; margin-bottom: .45rem; }
+.client .facts span:nth-child(odd) { color: var(--muted); }
+.os { display: flex; gap: .5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.os button { font: 700 .95rem var(--font-body); color: inherit; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: .45rem 1.1rem; cursor: pointer; }
+.os button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+[data-os].off, ol.steps > li.off { display: none; }
+.cmd { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .75rem; align-items: start; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: .6rem .75rem; margin-top: .4rem; }
+.cmd pre { margin: 0; font: 500 .88rem/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.disclaimer { font-size: .92rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); padding: .8rem 1rem; }
+.disclaimer b { color: var(--fg); }
+.panel { display: grid; gap: 1.25rem; }
+.panel[hidden] { display: none; }
+#server { scroll-margin-top: 1rem; }
+body { margin: 0; }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <div class="eyebrow">Asheron's Call · private server</div>
+    <div class="eyebrow">Asheron's Call · unadvertised public server</div>
     <h1>Joining Project ACX</h1>
-    <p class="lede">Two downloads and about fifteen minutes. You don't need to have played Asheron's Call before, and you don't need to sign up anywhere: your account is made the first time you log in.</p>
+    <p class="lede">Pick a client and follow its steps. You don't need to have played Asheron's Call before, and you don't need to sign up anywhere: your account is made the first time you log in.</p>
   </header>
-
-  <section class="needs" aria-labelledby="needs-h">
-    <h2 id="needs-h">What you need</h2>
-    <ul>
-      <li>A Windows PC with a graphics card from the last several years. Linux works too. There is no Mac version.</li>
-      <li>About 3 GB of free space.</li>
-    </ul>
+  <section class="picker" aria-labelledby="pick-h">
+    <h2 id="pick-h">Pick your client</h2>
+    <p class="lede">A client is the game program on your PC. We play on all four and recommend any of them. Your characters are the same in each, so you can switch whenever you like.</p>
+    <div class="clients">
+      <button type="button" class="client" data-client="unreal" aria-pressed="false">
+        <span class="cname">AC:Unreal</span><span class="by">by Thwargle</span>
+        <span class="cdesc">Redraws Asheron's Call in Unreal Engine, using the original art.</span><span class="facts"><span>Platforms</span><span>Windows, Linux</span><span>Install</span><span>Easy</span><span>Space</span><span>About 3 GB</span><span>Engine</span><span>Unreal Engine 5</span><span>Version</span><span>Updated daily</span><span>Plugins</span><span>Native and third-party</span><span>Decal</span><span>No</span><span>Automation</span><span>Native</span></span>
+      </button>
+      <button type="button" class="client" data-client="mattekar" aria-pressed="false">
+        <span class="cname">Mattekar</span><span class="by">by lack</span>
+        <span class="cdesc">Redraws Asheron's Call in Unreal Engine, with new or original art.</span><span class="facts"><span>Platforms</span><span>Windows, Linux</span><span>Install</span><span>Takes some work<br>Linux: for tinkerers</span><span>Space</span><span>About 20 GB</span><span>Engine</span><span>Unreal Engine 5</span><span>Version</span><span>Updated daily</span><span>Plugins</span><span>Third-party</span><span>Decal</span><span>Yes</span><span>Automation</span><span>Third-party</span></span><span class="creq">Needs a DirectX 12 graphics card</span>
+      </button>
+      <button type="button" class="client" data-client="pyreal" aria-pressed="false">
+        <span class="cname">Pyreal</span><span class="by">by Jacob Johnston</span>
+        <span class="cdesc">Redraws Asheron's Call in its own engine, with new or original art.</span><span class="facts"><span>Platforms</span><span>Windows, Mac, Linux</span><span>Install</span><span>Easy</span><span>Space</span><span>About 3 GB</span><span>Engine</span><span>Its own, built on Dereth</span><span>Version</span><span>Updated daily</span><span>Plugins</span><span>Native and third-party</span><span>Decal</span><span>No</span><span>Automation</span><span>Native</span></span><span class="creq">Macs need Apple silicon</span>
+      </button>
+      <button type="button" class="client" data-client="rynth" aria-pressed="false">
+        <span class="cname">Rynth</span><span class="by">by Shooter</span>
+        <span class="cdesc">Adds its own windows and tools to the original Asheron's Call client.</span><span class="facts"><span>Platforms</span><span>Windows, Linux</span><span>Install</span><span>Takes some work<br>Linux: for tinkerers</span><span>Space</span><span>About 2 GB</span><span>Engine</span><span>The original AC client</span><span>Version</span><span>Updated daily</span><span>Plugins</span><span>Native and third-party</span><span>Decal</span><span>No</span><span>Automation</span><span>Native</span></span>
+      </button>
+    </div>
+    <p class="note"><b>Easy:</b> two downloads and a folder to pick. <b>Takes some work:</b> you install the original game first. <b>For tinkerers:</b> it's a Windows program, so you set it up with Proton or Wine.</p>
+    <p class="note">Plugins add windows and features. Decal is the classic plugin system from the original game's days. Automation can fight and loot for you. All of it is optional.</p>
+    <aside class="disclaimer"><b>Third-party downloads.</b> The clients and game files linked on this page are made and hosted by others. Project ACX does not control, review or guarantee their content, security or availability. They are provided "as is", without warranty of any kind. Download only from the links here, scan files before you run them, and use them at your own risk.</aside>
   </section>
-
-  <section aria-labelledby="steps-h" style="display:grid;gap:1.25rem">
-    <h2 id="steps-h">Setting up</h2>
-    <ol class="steps">
-      <li>
+  <section>
+    <div class="os" role="group" aria-label="Your system">
+      <button type="button" data-pick="windows" aria-pressed="true">Windows</button><button type="button" data-pick="mac" aria-pressed="false">Mac</button><button type="button" data-pick="linux" aria-pressed="false">Linux</button>
+    </div>
+    <p id="nomac" hidden>This one doesn't run on a Mac. Pyreal does.</p>
+    <div class="panel" id="p-unreal" data-panel="unreal">
+      <h2>Setting up AC:Unreal</h2>
+      <ol class="steps">
+      <li data-os="windows">
         <div class="step">
           <h3>Install AC:Unreal, the game</h3>
           <ol class="substeps">
-            <li>Go to <a href="https://thwargle.com/unreal/" target="_blank" rel="noopener">thwargle.com/unreal</a>. Under Windows, click the <span class="ui">Installer</span> download (a file named like <code>AC-Unreal-Setup-v159.exe</code>).</li>
+            <li>Go to <a href="https://thwargle.com/unreal/" target="_blank" rel="noopener">thwargle.com/unreal</a>. Under Windows, click the <span class="ui">Installer</span> download (a file named like <code>AC-Unreal-Setup-v179.exe</code>).</li>
             <li>If your browser warns that the file isn't commonly downloaded, keep it anyway. In Edge: click the <span class="ui">…</span> next to the file, then <span class="ui">Keep</span>, then <span class="ui">Show more</span>, then <span class="ui">Keep anyway</span>. In Chrome: click <span class="ui">Keep</span>.</li>
             <li>When it's done, click the file in your browser's download list to run it.</li>
             <li>If a blue box says <span class="ui">Windows protected your PC</span>, click <span class="ui">More info</span>, then <span class="ui">Run anyway</span>.</li>
             <li>Click through the installer. On the last screen, leave the boxes for the Microsoft runtimes ticked and click <span class="ui">Finish</span>.</li>
           </ol>
-          <p class="note">These warnings show up because the installer isn't signed by a big company; it's safe. The game updates itself from then on.</p>
+          <p class="note">These warnings show up because the installer isn't signed by a publisher Windows knows. The game updates itself from then on.</p>
         </div>
       </li>
-      <li>
+      <li data-os="linux">
+        <div class="step">
+          <h3>Install AC:Unreal, the game</h3>
+          <ol class="substeps">
+            <li>Go to <a href="https://thwargle.com/unreal/" target="_blank" rel="noopener">thwargle.com/unreal</a> and click <span class="ui">Download for Linux</span>.</li>
+            <li>Unpack the whole archive into a folder in your home.</li>
+            <li>Run <code>AC-Unreal.sh</code> from that folder to start the game.</li>
+          </ol>
+        </div>
+      </li>
+      <li data-os="windows">
         <div class="step">
           <h3>Download and unzip the game files</h3>
           <ol class="substeps">
@@ -171,7 +227,17 @@ footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .9rem;
           <p class="note">Leave that folder where it is. The game reads from it every time you play.</p>
         </div>
       </li>
-      <li>
+      <li data-os="linux">
+        <div class="step">
+          <h3>Download and unzip the game files</h3>
+          <ol class="substeps">
+            <li>Open the <a href="https://mega.nz/#!Q98n0BiR!p5IugPS8ZkQ7uX2A_LdN3Un2_wMX4gZBHowgs1Qomng" target="_blank" rel="noopener">game files on Mega</a> and click <span class="ui">Download</span>. Don't click "Save to Mega", which wants an account.</li>
+            <li>It's one file, <code>ac-updates.zip</code>, about 500 MB. Unzip it into a folder you'll keep, such as <code>Games/AC-Data</code> in your home folder.</li>
+          </ol>
+          <p class="note">Leave that folder where it is. The game reads from it every time you play.</p>
+        </div>
+      </li>
+      <li data-os="windows">
         <div class="step">
           <h3>Tell the game where the files are</h3>
           <ol class="substeps">
@@ -180,27 +246,34 @@ footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .9rem;
             <li>Click in the <span class="ui">DAT folder</span> box, delete anything in it, and paste the same folder as before: <code>C:\Games\AC-Data</code></li>
             <li>Click <span class="ui">Save location</span>. If it asks to restart, let it.</li>
           </ol>
-          <p class="note">Linux: unzip into a folder in your home instead, and paste its full path, like <code>/home/yourname/Games/AC-Data</code>.</p>
+        </div>
+      </li>
+      <li data-os="linux">
+        <div class="step">
+          <h3>Tell the game where the files are</h3>
+          <ol class="substeps">
+            <li>On the login screen, click the <span class="ui">Game files</span> tab.</li>
+            <li>In the <span class="ui">DAT folder</span> box, type the full path of your game files folder, like <code>/home/yourname/Games/AC-Data</code>.</li>
+            <li>Click <span class="ui">Save location</span>. If it asks to restart, let it.</li>
+          </ol>
         </div>
       </li>
       <li>
         <div class="step">
-          <h3>Add the server</h3>
-          <p>Click <span class="ui">Browse servers</span>, then <span class="ui">+ Custom server</span>, and fill it in:</p>
-          <div class="server" role="group" aria-label="Server settings">
-            <div class="row"><span class="label">Server name</span><span class="value" id="v-name">Project ACX</span><button class="copy" type="button" id="c-name" data-copy="v-name">Copy</button></div>
-            <div class="row"><span class="label">Hostname or IP address</span><span class="value" id="v-host">46.110.144.141</span><button class="copy" type="button" id="c-host" data-copy="v-host">Copy</button></div>
-            <div class="row"><span class="label">Port</span><span class="value" id="v-port">9000</span><button class="copy" type="button" id="c-port" data-copy="v-port">Copy</button></div>
-            <div class="row"><span class="label">Server type</span><span class="value">ACE</span><span></span></div>
-          </div>
-          <p>Click <span class="ui">Save server</span>.</p>
+          <h3>Add Project ACX</h3>
+          <ol class="substeps">
+            <li>Click <span class="ui">Browse servers</span>, then <span class="ui">+ Custom server</span>.</li>
+            <li>Fill in these boxes:<div class="server" role="group" aria-label="Server details"><div class="row"><span class="label">Server name</span><span class="value" id="s-unreal-0">Project ACX</span><button class="copy" type="button" data-copy="s-unreal-0">Copy</button></div><div class="row"><span class="label">Hostname or IP address</span><span class="value" id="s-unreal-1">46.110.144.141</span><button class="copy" type="button" data-copy="s-unreal-1">Copy</button></div><div class="row"><span class="label">Port</span><span class="value" id="s-unreal-2">9000</span><button class="copy" type="button" data-copy="s-unreal-2">Copy</button></div><div class="row"><span class="label">Server type</span><span class="value" id="s-unreal-3">ACE</span><span></span></div></div></li>
+            <li>Click <span class="ui">Save server</span>.</li>
+          </ol>
+          <p class="note">Project ACX is public but not advertised, so it isn't on any client's server list and you add it yourself. You only do this once.</p>
         </div>
       </li>
       <li>
         <div class="step">
           <h3>Make up a login</h3>
           <p>Open <span class="ui">Accounts</span>, click <span class="ui">New account</span>, and type a <span class="ui">Username</span> and <span class="ui">Password</span> of your choice. Click <span class="ui">Save account</span>.</p>
-          <p class="note">Nothing to register: the server creates the account the first time you log in with it. Use a password you don't use anywhere else.</p>
+          <p class="note">Nothing to register: the server creates your account the first time you log in. Use a password you don't use anywhere else.</p>
         </div>
       </li>
       <li>
@@ -210,30 +283,278 @@ footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .9rem;
           <p>Your pack starts with the <span class="ui">ACX Guide</span>. Read it first: it explains what this server does differently.</p>
         </div>
       </li>
-    </ol>
+      </ol>
+    </div>
+    <div class="panel" id="p-mattekar" data-panel="mattekar">
+      <h2>Setting up Mattekar</h2>
+      <ol class="steps">
+      <li data-os="windows">
+        <div class="step">
+          <h3>Install the original game</h3>
+          <ol class="substeps">
+            <li>Download the <a href="https://mega.nz/file/ToVEjSZJ#cA2FKbROA7dm5OLmtehnh7ttH8Igi-2hFF1ZFYtxGkg" target="_blank" rel="noopener">Asheron's Call installer</a> from Mega: click <span class="ui">Download</span>, not "Save to Mega". It's about 600 MB. If that link is down, use <a href="https://web.archive.org/web/20201121104423if_/http://content.turbine.com/sites/clientdl/ac1/ac1install.exe" target="_blank" rel="noopener">Archive.org's copy</a>: it's slow, and you'll see a blank grey page before it starts.</li>
+            <li>Run <code>ac1install.exe</code>. Leave the folder it picks alone: <code>C:\Turbine\Asheron's Call</code></li>
+            <li>Download the <a href="https://mega.nz/#!Q98n0BiR!p5IugPS8ZkQ7uX2A_LdN3Un2_wMX4gZBHowgs1Qomng" target="_blank" rel="noopener">final game files</a> from Mega the same way. Then open <code>ac-updates.zip</code>.</li>
+            <li>Drag the four files inside into <code>C:\Turbine\Asheron's Call</code>. Choose <span class="ui">Replace</span> when it asks.</li>
+          </ol>
+          <p class="note">This client is built on the original game, so it needs the whole thing installed.</p>
+        </div>
+      </li>
+      <li data-os="linux">
+        <div class="step">
+          <h3>Install the original game</h3>
+          <ol class="substeps">
+            <li>Install <span class="ui">Wine</span> and <span class="ui">winetricks</span> from your app store or package manager.</li>
+            <li>Download the <a href="https://mega.nz/file/ToVEjSZJ#cA2FKbROA7dm5OLmtehnh7ttH8Igi-2hFF1ZFYtxGkg" target="_blank" rel="noopener">Asheron's Call installer</a> from Mega: click <span class="ui">Download</span>, not "Save to Mega". It's about 600 MB. If that link is down, use <a href="https://web.archive.org/web/20201121104423if_/http://content.turbine.com/sites/clientdl/ac1/ac1install.exe" target="_blank" rel="noopener">Archive.org's copy</a>: it's slow, and you'll see a blank grey page before it starts.</li>
+            <li>Open a terminal in your Downloads folder and run the installer. Leave the folder it picks alone.<div class="cmd"><pre id="k-mk-ac">wine ac1install.exe</pre><button class="copy" type="button" data-copy="k-mk-ac">Copy</button></div></li>
+            <li>Download the <a href="https://mega.nz/#!Q98n0BiR!p5IugPS8ZkQ7uX2A_LdN3Un2_wMX4gZBHowgs1Qomng" target="_blank" rel="noopener">final game files</a> from Mega the same way. Then unzip them.</li>
+            <li>Copy those four files into <code>.wine/drive_c/Turbine/Asheron's Call</code> in your home folder, replacing the old ones. (Press Ctrl+H to see hidden folders.)</li>
+          </ol>
+        </div>
+      </li>
+      <li data-os="windows">
+        <div class="step">
+          <h3>Install Mattekar</h3>
+          <ol class="substeps">
+            <li>Download <span class="ui">MattekarSetup.exe</span> from <a href="https://mattekar.ac/play" target="_blank" rel="noopener">mattekar.ac/play</a> and run it.</li>
+            <li>If a blue box says <span class="ui">Windows protected your PC</span>, click <span class="ui">More info</span>, then <span class="ui">Run anyway</span>.</li>
+            <li>Choose <span class="ui">Typical</span>. It finds your game and builds its world from it, which takes about ten minutes after the download.</li>
+          </ol>
+        </div>
+      </li>
+      <li data-os="linux">
+        <div class="step">
+          <h3>Run Mattekar's setup in Steam</h3>
+          <ol class="substeps">
+            <li>Download <span class="ui">MattekarSetup.exe</span> from <a href="https://mattekar.ac/play" target="_blank" rel="noopener">mattekar.ac/play</a>.</li>
+            <li>In Steam, click <span class="ui">Add a Game</span>, then <span class="ui">Add a Non-Steam Game</span>, and pick <code>MattekarSetup.exe</code>.</li>
+            <li>Right-click it in your Library and open <span class="ui">Properties</span>, then <span class="ui">Compatibility</span>. Tick <span class="ui">Force the use of a specific Steam Play compatibility tool</span> and choose <span class="ui">Proton Experimental</span>.</li>
+            <li>Press <span class="ui">Play</span>. In the setup window, click <span class="ui">Use a different game folder</span> and pick your Asheron's Call folder. Your Linux files are on the <span class="ui">Z:</span> drive.</li>
+            <li>Agree to the terms and click <span class="ui">Install</span>. When it says <span class="ui">Ready to play</span>, close it.</li>
+          </ol>
+        </div>
+      </li>
+      <li data-os="linux">
+        <div class="step">
+          <h3>Point Steam at the game</h3>
+          <ol class="substeps">
+            <li>Right-click <span class="ui">MattekarSetup</span> in Steam, open <span class="ui">Properties</span>, then <span class="ui">Shortcut</span>, and rename it <span class="ui">Mattekar</span>.</li>
+            <li>Click <span class="ui">Browse</span> next to <span class="ui">Target</span> and pick <code>Mattekar.exe</code>. It's in the newest folder under <code>.local/share/Steam/steamapps/compatdata</code>, inside <code>pfx/drive_c/users/steamuser/AppData/Local/Mattekar</code>.</li>
+            <li>Clear the <span class="ui">Start In</span> box.</li>
+            <li>In that same newest folder, open <code>pfx/drive_c</code> and make a folder named <code>Turbine</code> with one inside it named <code>Asheron's Call</code>. Copy the four <code>.dat</code> files there.</li>
+          </ol>
+          <p class="note">Without that last step you can log in but you can't move.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Add Project ACX</h3>
+          <ol class="substeps">
+            <li>Open Mattekar<span data-os="windows"> from the Start menu</span><span data-os="linux"> from Steam</span> and go to <span class="ui">My servers</span>.</li>
+            <li>Click <span class="ui">New server</span> and fill in these boxes:<div class="server" role="group" aria-label="Server details"><div class="row"><span class="label">Name</span><span class="value" id="s-mattekar-0">Project ACX</span><button class="copy" type="button" data-copy="s-mattekar-0">Copy</button></div><div class="row"><span class="label">Address</span><span class="value" id="s-mattekar-1">46.110.144.141</span><button class="copy" type="button" data-copy="s-mattekar-1">Copy</button></div><div class="row"><span class="label">Port</span><span class="value" id="s-mattekar-2">9000</span><button class="copy" type="button" data-copy="s-mattekar-2">Copy</button></div><div class="row"><span class="label">Server software</span><span class="value" id="s-mattekar-3">ACE</span><span></span></div></div></li>
+            <li>Click <span class="ui">Add server</span>.</li>
+          </ol>
+          <p class="note">Project ACX is public but not advertised, so it isn't on any client's server list and you add it yourself. You only do this once.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Make up a login</h3>
+          <ol class="substeps">
+            <li>Open <span class="ui">Accounts</span> and click <span class="ui">New account</span>.</li>
+            <li>Type an <span class="ui">Account name</span> and <span class="ui">Password</span> of your choice, then click <span class="ui">Add account</span>.</li>
+          </ol>
+          <p class="note">Nothing to register: the server creates your account the first time you log in. Use a password you don't use anywhere else.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Log in and play</h3>
+          <p>On the <span class="ui">Play</span> page, pick Project ACX and your account, and click <span class="ui">Play</span>. Make a character and enter the world. Your pack starts with the <span class="ui">ACX Guide</span>. Read it first: it explains what this server does differently.</p>
+        </div>
+      </li>
+      </ol>
+    </div>
+    <div class="panel" id="p-pyreal" data-panel="pyreal">
+      <h2>Setting up Pyreal</h2>
+      <ol class="steps">
+      <li data-os="windows">
+        <div class="step">
+          <h3>Download and unzip the game files</h3>
+          <ol class="substeps">
+            <li>Open the <a href="https://mega.nz/#!Q98n0BiR!p5IugPS8ZkQ7uX2A_LdN3Un2_wMX4gZBHowgs1Qomng" target="_blank" rel="noopener">game files on Mega</a> and click <span class="ui">Download</span>. Don't click "Save to Mega", which wants an account. Then pick <span class="ui">Standard download</span> if it asks.</li>
+            <li>Wait for it to finish. It's one file, <code>ac-updates.zip</code>, about 500 MB.</li>
+            <li>Open File Explorer: hold the <span class="ui">Windows key</span> and press <span class="ui">E</span>. (Or click the yellow folder on the taskbar.)</li>
+            <li>In the left column, click <span class="ui">Downloads</span>. Find <code>ac-updates.zip</code>.</li>
+            <li>Right-click it and choose <span class="ui">Extract All…</span></li>
+            <li>A window asks where to put the files. Click in the box, delete what's there, and paste this:
+              <div class="server path" role="group" aria-label="Folder for the game files">
+                <div class="row"><span class="label">Folder</span><span class="value" id="v-dat2">C:\Games\AC-Data</span><button class="copy" type="button" id="c-dat2" data-copy="v-dat2">Copy</button></div>
+              </div>
+            </li>
+            <li>Click <span class="ui">Extract</span>. A folder opens with four files in it: <code>client_cell_1.dat</code>, <code>client_local_English.dat</code>, <code>client_portal.dat</code> and <code>acclient.exe</code>. That's right; you can close it.</li>
+          </ol>
+          <p class="note">Leave that folder where it is. The game reads from it every time you play.</p>
+        </div>
+      </li>
+      <li data-os="mac linux">
+        <div class="step">
+          <h3>Download and unzip the game files</h3>
+          <ol class="substeps">
+            <li>Open the <a href="https://mega.nz/#!Q98n0BiR!p5IugPS8ZkQ7uX2A_LdN3Un2_wMX4gZBHowgs1Qomng" target="_blank" rel="noopener">game files on Mega</a> and click <span class="ui">Download</span>. Don't click "Save to Mega", which wants an account.</li>
+            <li>It's one file, <code>ac-updates.zip</code>, about 500 MB. Unzip it into a folder you'll keep, such as <code>Games/AC-Data</code> in your home folder.</li>
+          </ol>
+          <p class="note">Leave that folder where it is. The game reads from it every time you play.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Install Pyreal</h3>
+          <ol class="substeps">
+            <li>Go to <a href="https://pyrealclient.app/" target="_blank" rel="noopener">pyrealclient.app</a> and click the <span class="ui">Download</span> for your system.</li>
+            <li data-os="windows">Right-click the zip, choose <span class="ui">Extract All…</span>, then open the new folder and double-click <span class="ui">Pyreal</span>.</li>
+            <li data-os="mac">Open the download, drag <span class="ui">Pyreal</span> onto <span class="ui">Applications</span>, and open it from there.</li>
+            <li data-os="linux">Unpack it and run <code>pyreal</code> from its folder.</li>
+          </ol>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Show it the game files</h3>
+          <p>The first time it opens, Pyreal asks for your game files. Choose the folder from step 1<span data-os="windows">: <code>C:\Games\AC-Data</code></span>.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Add Project ACX</h3>
+          <ol class="substeps">
+            <li>Under the <span class="ui">Worlds</span> list, click <span class="ui">Add</span>.</li>
+            <li>Fill in these boxes:<div class="server" role="group" aria-label="Server details"><div class="row"><span class="label">Name</span><span class="value" id="s-pyreal-0">Project ACX</span><button class="copy" type="button" data-copy="s-pyreal-0">Copy</button></div><div class="row"><span class="label">Host</span><span class="value" id="s-pyreal-1">46.110.144.141</span><button class="copy" type="button" data-copy="s-pyreal-1">Copy</button></div><div class="row"><span class="label">Port</span><span class="value" id="s-pyreal-2">9000</span><button class="copy" type="button" data-copy="s-pyreal-2">Copy</button></div></div></li>
+            <li>Click <span class="ui">Save</span>.</li>
+          </ol>
+          <p class="note">Project ACX is public but not advertised, so it isn't on any client's server list and you add it yourself. You only do this once.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Log in and play</h3>
+          <p>Pick Project ACX, type an <span class="ui">Account</span> name and <span class="ui">Password</span> of your choice, and click <span class="ui">Log In</span>. Make a character and enter the world.</p>
+          <p class="note">Nothing to register: the server creates your account the first time you log in. Use a password you don't use anywhere else.</p>
+          <p>Your pack starts with the <span class="ui">ACX Guide</span>. Read it first: it explains what this server does differently.</p>
+        </div>
+      </li>
+      </ol>
+    </div>
+    <div class="panel" id="p-rynth" data-panel="rynth">
+      <h2>Setting up Rynth</h2>
+      <ol class="steps">
+      <li data-os="windows">
+        <div class="step">
+          <h3>Install the original game</h3>
+          <ol class="substeps">
+            <li>Download the <a href="https://mega.nz/file/ToVEjSZJ#cA2FKbROA7dm5OLmtehnh7ttH8Igi-2hFF1ZFYtxGkg" target="_blank" rel="noopener">Asheron's Call installer</a> from Mega: click <span class="ui">Download</span>, not "Save to Mega". It's about 600 MB. If that link is down, use <a href="https://web.archive.org/web/20201121104423if_/http://content.turbine.com/sites/clientdl/ac1/ac1install.exe" target="_blank" rel="noopener">Archive.org's copy</a>: it's slow, and you'll see a blank grey page before it starts.</li>
+            <li>Run <code>ac1install.exe</code>. Leave the folder it picks alone: <code>C:\Turbine\Asheron's Call</code></li>
+            <li>Download the <a href="https://mega.nz/#!Q98n0BiR!p5IugPS8ZkQ7uX2A_LdN3Un2_wMX4gZBHowgs1Qomng" target="_blank" rel="noopener">final game files</a> from Mega the same way. Then open <code>ac-updates.zip</code>.</li>
+            <li>Drag the four files inside into <code>C:\Turbine\Asheron's Call</code>. Choose <span class="ui">Replace</span> when it asks.</li>
+          </ol>
+          <p class="note">This client is built on the original game, so it needs the whole thing installed.</p>
+        </div>
+      </li>
+      <li data-os="linux">
+        <div class="step">
+          <h3>Install the original game</h3>
+          <ol class="substeps">
+            <li>Install <span class="ui">Wine</span> and <span class="ui">winetricks</span> from your app store or package manager.</li>
+            <li>Download the <a href="https://mega.nz/file/ToVEjSZJ#cA2FKbROA7dm5OLmtehnh7ttH8Igi-2hFF1ZFYtxGkg" target="_blank" rel="noopener">Asheron's Call installer</a> from Mega: click <span class="ui">Download</span>, not "Save to Mega". It's about 600 MB. If that link is down, use <a href="https://web.archive.org/web/20201121104423if_/http://content.turbine.com/sites/clientdl/ac1/ac1install.exe" target="_blank" rel="noopener">Archive.org's copy</a>: it's slow, and you'll see a blank grey page before it starts.</li>
+            <li>Open a terminal in your Downloads folder and run the installer. Leave the folder it picks alone.<div class="cmd"><pre id="k-ry-ac">wine ac1install.exe</pre><button class="copy" type="button" data-copy="k-ry-ac">Copy</button></div></li>
+            <li>Download the <a href="https://mega.nz/#!Q98n0BiR!p5IugPS8ZkQ7uX2A_LdN3Un2_wMX4gZBHowgs1Qomng" target="_blank" rel="noopener">final game files</a> from Mega the same way. Then unzip them.</li>
+            <li>Copy those four files into <code>.wine/drive_c/Turbine/Asheron's Call</code> in your home folder, replacing the old ones. (Press Ctrl+H to see hidden folders.)</li>
+          </ol>
+        </div>
+      </li>
+      <li data-os="windows">
+        <div class="step">
+          <h3>Install Rynth</h3>
+          <ol class="substeps">
+            <li>Download <span class="ui">RynthCore-Setup.exe</span> from <a href="https://rynth.aelrynth.com/download.html" target="_blank" rel="noopener">Rynth's download page</a> and run it.</li>
+            <li>If a blue box says <span class="ui">Windows protected your PC</span>, click <span class="ui">More info</span>, then <span class="ui">Run anyway</span>.</li>
+            <li>Open <span class="ui">RynthCore</span> from the Start menu.</li>
+          </ol>
+        </div>
+      </li>
+      <li data-os="linux">
+        <div class="step">
+          <h3>Install Rynth</h3>
+          <ol class="substeps">
+            <li>Add the Windows parts it needs. This takes a few minutes.<div class="cmd"><pre id="k-ry-tricks">winetricks -q dxvk d3dx9 vcrun2022 corefonts</pre><button class="copy" type="button" data-copy="k-ry-tricks">Copy</button></div></li>
+            <li>Download <span class="ui">RynthCore-Setup.exe</span> from <a href="https://rynth.aelrynth.com/download.html" target="_blank" rel="noopener">Rynth's download page</a> and run it from your Downloads folder.<div class="cmd"><pre id="k-ry-setup">wine RynthCore-Setup.exe</pre><button class="copy" type="button" data-copy="k-ry-setup">Copy</button></div></li>
+          </ol>
+        </div>
+      </li>
+      <li data-os="linux">
+        <div class="step">
+          <h3>Add the fonts</h3>
+<div class="cmd"><pre id="k-ry-fonts">cd ~/.wine/drive_c/windows/Fonts
+cp "$(fc-match -f '%{file}' 'DejaVu Sans:style=Book')" segoeui.ttf
+cp "$(fc-match -f '%{file}' 'DejaVu Sans:style=Bold')" segoeuib.ttf
+cp segoeui.ttf seguisym.ttf
+cp "$(fc-match -f '%{file}' 'DejaVu Sans Mono:style=Book')" consola.ttf
+cp consola.ttf CascadiaMono.ttf</pre><button class="copy" type="button" data-copy="k-ry-fonts">Copy</button></div>
+          <p class="note">Rynth draws with Windows fonts. Without stand-ins for them, its windows never show up in game. This needs the DejaVu fonts, which most Linux systems already have.</p>
+        </div>
+      </li>
+      <li data-os="linux">
+        <div class="step">
+          <h3>Open Rynth</h3>
+          <div class="cmd"><pre id="k-ry-run">wine 'C:\Games\RynthCore\RynthCore.exe'</pre><button class="copy" type="button" data-copy="k-ry-run">Copy</button></div>
+          <p class="note">We've only tried Rynth on one Linux PC, so expect to tinker.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Add Project ACX</h3>
+          <ol class="substeps">
+            <li>On the <span class="ui">Launcher</span> tab, click <span class="ui">Add Server</span>. Leave <span class="ui">Known server</span> on <span class="ui">Custom server</span>.</li>
+            <li>Fill in these boxes:<div class="server" role="group" aria-label="Server details"><div class="row"><span class="label">Server Name</span><span class="value" id="s-rynth-0">Project ACX</span><button class="copy" type="button" data-copy="s-rynth-0">Copy</button></div><div class="row"><span class="label">Host</span><span class="value" id="s-rynth-1">46.110.144.141</span><button class="copy" type="button" data-copy="s-rynth-1">Copy</button></div><div class="row"><span class="label">Port</span><span class="value" id="s-rynth-2">9000</span><button class="copy" type="button" data-copy="s-rynth-2">Copy</button></div><div class="row"><span class="label">Emulator</span><span class="value" id="s-rynth-3">ACE</span><span></span></div></div></li>
+            <li>Click <span class="ui">Save</span>.</li>
+          </ol>
+          <p class="note">Project ACX is public but not advertised, so it isn't on any client's server list and you add it yourself. You only do this once.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Make up a login</h3>
+          <ol class="substeps">
+            <li>Click <span class="ui">Add Account</span>. Under <span class="ui">Server</span>, choose Project ACX.</li>
+            <li>Type an <span class="ui">Account</span> name and <span class="ui">Password</span> of your choice, then click <span class="ui">Save</span>.</li>
+          </ol>
+          <p class="note">Nothing to register: the server creates your account the first time you log in. Use a password you don't use anywhere else.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step">
+          <h3>Log in and play</h3>
+          <p>Tick your account under <span class="ui">Launch Targets</span> and press <span class="ui">LAUNCH</span>. Make a character and enter the world; Rynth's bar appears at the top left.</p>
+          <p>Your pack starts with the <span class="ui">ACX Guide</span>. Read it first: it explains what this server does differently.</p>
+        </div>
+      </li>
+      </ol>
+    </div>
   </section>
-
   <section class="trouble" aria-labelledby="trouble-h">
     <h2 id="trouble-h">If something goes wrong</h2>
     <dl>
-      <div>
-        <dt>"Game files are missing"</dt>
-        <dd>The game can't find the files at the path in <span class="ui">DAT folder</span>. Open File Explorer, paste <code>C:\Games\AC-Data</code> into the bar at the top and press Enter. If the three <code>.dat</code> files aren't there, redo step 2. If they are, paste the path into the game again and click <span class="ui">Save location</span>.</dd>
-      </div>
-      <div>
-        <dt>It won't connect</dt>
-        <dd>Check the server settings above: address <code>46.110.144.141</code>, port <code>9000</code>, type ACE. If they're right, the server may be restarting for an update; try again in a few minutes.</dd>
-      </div>
-      <div>
-        <dt>Wrong password</dt>
-        <dd>The first login made your account with the password you typed then. If you've forgotten it, ask the server's admin to reset it.</dd>
-      </div>
+      <div data-panel="unreal" data-os="windows"><dt>"Game files are missing"</dt><dd>Open File Explorer, paste <code>C:\Games\AC-Data</code> into the bar at the top and press Enter. If the three <code>.dat</code> files aren't there, redo step 2. If they are, paste the path into the game again and click <span class="ui">Save location</span>.</dd></div>
+      <div data-panel="mattekar" data-os="windows"><dt>Setup can't find the game</dt><dd>Mattekar looks in <code>C:\Turbine\Asheron's Call</code>. If you installed the game somewhere else, choose <span class="ui">Custom</span> and pick that folder.</dd></div>
+      <div data-panel="rynth"><dt>Rynth can't find the game</dt><dd>In the launcher, open <span class="ui">Runtime</span>, then <span class="ui">Paths</span>, and set <span class="ui">AC Client Path</span> to <code>acclient.exe</code> in your Asheron's Call folder.</dd></div>
+      <div data-panel="mattekar" data-os="linux"><dt>You log in but can't move</dt><dd>The four game files are missing from <code>Turbine/Asheron's Call</code> in Mattekar's own folder. See "Point Steam at the game" above.</dd></div>
+      <div data-panel="rynth" data-os="linux"><dt>None of Rynth's windows show up</dt><dd>The fonts are missing. Redo "Add the fonts" above and start the game again.</dd></div>
+      <div><dt>It won't connect</dt><dd>Check that you typed the server details exactly as shown in "Add Project ACX". If they're right, the server may be restarting for an update; try again in a few minutes.</dd></div>
+      <div><dt>Wrong password</dt><dd>The first login made your account with the password you typed then. If you've forgotten it, ask the server's admin to reset it.</dd></div>
     </dl>
   </section>
-
-  <footer>AC:Unreal is made by Thwargle; the game files come from the emulator community's <a href="https://emulator.ac/how-to-play/" target="_blank" rel="noopener">how-to-play guide</a>. Project ACX runs on ACEmulator; its <a href="https://github.com/Detritus78/Project-ACX" target="_blank" rel="noopener">source code</a> is open (AGPL-3.0).</footer>
+  <footer>AC:Unreal is made by <a href="https://thwargle.com/unreal/" target="_blank" rel="noopener">Thwargle</a>, Mattekar by <a href="https://mattekar.ac/" target="_blank" rel="noopener">lack</a>, Pyreal by <a href="https://pyrealclient.app/" target="_blank" rel="noopener">Jacob Johnston</a> and Rynth by <a href="https://rynth.aelrynth.com/" target="_blank" rel="noopener">Shooter</a>. The game files come from the emulator community's <a href="https://emulator.ac/how-to-play/" target="_blank" rel="noopener">how-to-play guide</a>. Project ACX runs on ACEmulator; its <a href="https://github.com/Detritus78/Project-ACX" target="_blank" rel="noopener">source code</a> is open (AGPL-3.0).</footer>
 </div>
-
 <script>
 document.querySelectorAll('.copy').forEach(function (btn) {
   btn.addEventListener('click', function () {
@@ -255,6 +576,35 @@ document.querySelectorAll('.copy').forEach(function (btn) {
     } catch (e) { selectIt(); }
   });
 });
+</script>
+
+<script>
+(function () {
+  var ids = ['unreal', 'mattekar', 'pyreal', 'rynth'], client = 'unreal', os = 'windows';
+  var ua = navigator.userAgent;
+  if (/Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua)) os = 'mac'; else if (/Linux/.test(ua) && !/Android/.test(ua)) os = 'linux';
+  function show() {
+    var nomac = os === 'mac' && client !== 'pyreal';
+    document.querySelectorAll('[data-panel]').forEach(function (p) {
+      p.hidden = p.dataset.panel !== client || (nomac && p.classList.contains('panel'));
+    });
+    document.getElementById('nomac').hidden = !nomac;
+    document.querySelectorAll('[data-os]').forEach(function (e) {
+      e.classList.toggle('off', e.dataset.os.split(' ').indexOf(os) < 0);
+    });
+    document.querySelectorAll('.client').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.client === client); });
+    document.querySelectorAll('[data-pick]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pick === os); });
+  }
+  document.querySelectorAll('.client').forEach(function (b) {
+    b.addEventListener('click', function () { client = b.dataset.client; history.replaceState(null, '', '#' + client); show(); });
+  });
+  document.querySelectorAll('[data-pick]').forEach(function (b) {
+    b.addEventListener('click', function () { os = b.dataset.pick; show(); });
+  });
+  var h = location.hash.slice(1);
+  if (ids.indexOf(h) >= 0) client = h;
+  show();
+})();
 </script>
 </body>
 </html>
