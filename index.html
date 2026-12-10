@@ -2,11 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Project ACX</title>
-<meta http-equiv="refresh" content="0; url=join/">
-<link rel="canonical" href="https://detritus78.github.io/join/">
+<meta name="description" content="A slow-roll Asheron's Call server with new classes, jobs, invasions and more. New players welcome.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --fg: #1d1f2b;
+  --muted: #5a5f72;
+  --rule: #d5d8e0;
+  --accent: #5a3fae;        /* portal violet */
+  --accent-soft: #e7e1f6;
+  --gold: #8a6a1f;
+  --font-display: "IM Fell English SC", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12131c; --surface: #1b1d2a; --fg: #e6e3da; --muted: #a3a6b8; --rule: #2e3142;
+    --accent: #a98cf0; --accent-soft: #2a2440; --gold: #d4b25e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12131c; --surface: #1b1d2a; --fg: #e6e3da; --muted: #a3a6b8; --rule: #2e3142;
+  --accent: #a98cf0; --accent-soft: #2a2440; --gold: #d4b25e; color-scheme: dark;
+}
+
+
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--font-body); }
+.page { max-width: 44rem; margin: 0 auto; padding-block: 3.5rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 2.75rem; }
+header { display: grid; gap: .8rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+h1 { font: 400 clamp(3rem, 11vw, 5rem)/1 var(--font-display); margin: 0; }
+h2 { font: 400 1.55rem/1.2 var(--font-display); margin: 0; }
+.lede { margin: 0; font-size: 1.15rem; max-width: 34rem; }
+.go { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .7rem; }
+.btn { font-weight: 700; text-decoration: none; border-radius: 8px; padding: .65rem 1.4rem; border: 1px solid var(--accent); color: var(--accent); }
+.btn.main { background: var(--accent); color: var(--bg); }
+.btn:hover { text-decoration: underline; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+section { display: grid; gap: 1.25rem; }
+.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.4rem 2rem; }
+.item { border-top: 1px solid var(--rule); padding-top: .9rem; }
+.item h3 { margin: 0 0 .25rem; font-size: 1.08rem; }
+.item p { margin: 0; color: var(--muted); }
+footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .9rem; color: var(--muted); }
+</style>
 </head>
 <body>
-<p><a href="join/">How to join Project ACX</a></p>
+<div class="page">
+  <header>
+    <div class="eyebrow">Asheron's Call · new players welcome</div>
+    <h1>Project ACX</h1>
+    <p class="lede">A slow-roll Asheron's Call server. Free to play, on Windows, Mac or Linux, with nothing to sign up for.</p>
+    <nav class="go" aria-label="Main">
+      <a class="btn main" href="join/">How to join</a>
+      <a class="btn" href="commands/">Commands</a>
+      <a class="btn" href="kill-tasks/">Kill tasks</a>
+    </nav>
+  </header>
+  <section aria-labelledby="new-h">
+    <h2 id="new-h">What's different here</h2>
+    <div class="items">
+      <div class="item"><h3>Take your time</h3><p>Leveling and making money take work here. Make new friends, even if it's just the NPCs.</p></div>
+      <div class="item"><h3>Thrown weapons</h3><p>Javelins, darts, axes and daggers fly back to your hand, so you never run out.</p></div>
+      <div class="item"><h3>The Alchemist</h3><p>Throw bombs that burn, freeze, shock or strip armor from a whole group of monsters.</p></div>
+      <div class="item"><h3>Jobs and contracts</h3><p>Every town has work, and Town Criers hand out three contracts a day. Bring a friend.</p></div>
+      <div class="item"><h3>Invasions</h3><p>Not even towns are safe. Every now and then a challenger arrives, often with stolen loot.</p></div>
+      <div class="item"><h3>ACX Marks</h3><p>Earn them hunting, exploring, fishing or gambling, then spend them at the Mark Trader.</p></div>
+      <div class="item"><h3>Concordia</h3><p>One hub with a portal in every town, and vaults you can lease to store your things.</p></div>
+      <div class="item"><h3>Dying hurts less</h3><p>After level 10 you only drop the coins you're carrying, and a friend can come rescue you.</p></div>
+    </div>
+  </section>
+  <footer>Project ACX runs on <a href="https://github.com/ACEmulator/ACE">ACEmulator</a>, and its <a href="https://github.com/Detritus78/Project-ACX">source code</a> is open (AGPL-3.0). It's a fan project, not affiliated with Turbine or Warner Bros. Games.</footer>
+</div>
 </body>
 </html>

@@ -139,6 +139,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .9rem;
 .cmd pre { margin: 0; font: 500 .88rem/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .disclaimer { font-size: .92rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); padding: .8rem 1rem; }
 .disclaimer b { color: var(--fg); }
+.home { margin: 0; font-weight: 700; }
 .back { margin: 0 0 .6rem; }
 .panel { display: grid; gap: 1.25rem; }
 .panel[hidden] { display: none; }
@@ -149,6 +150,7 @@ body { margin: 0; }
 <body>
 <div class="page">
   <header>
+    <p class="home"><a href="../">← Project ACX</a></p>
     <div class="eyebrow">Asheron's Call · unadvertised public server</div>
     <h1>Joining Project ACX</h1>
     <p class="lede">Pick a client and follow its steps. You don't need to have played Asheron's Call before, and you don't need to sign up anywhere: your account is made the first time you log in.</p>
@@ -285,7 +287,7 @@ body { margin: 0; }
         </div>
       </li>
       </ol>
-      <p class="back"><a href="https://detritus78.github.io/">Back to the start</a></p>
+      <p class="back"><a href="../">Back to the main page</a></p>
     </div>
     <div class="panel" id="p-mattekar" data-panel="mattekar">
       <h2>Setting up Mattekar</h2>
@@ -376,7 +378,7 @@ body { margin: 0; }
         </div>
       </li>
       </ol>
-      <p class="back"><a href="https://detritus78.github.io/">Back to the start</a></p>
+      <p class="back"><a href="../">Back to the main page</a></p>
     </div>
     <div class="panel" id="p-pyreal" data-panel="pyreal">
       <h2>Setting up Pyreal</h2>
@@ -447,7 +449,7 @@ body { margin: 0; }
         </div>
       </li>
       </ol>
-      <p class="back"><a href="https://detritus78.github.io/">Back to the start</a></p>
+      <p class="back"><a href="../">Back to the main page</a></p>
     </div>
     <div class="panel" id="p-rynth" data-panel="rynth">
       <h2>Setting up Rynth</h2>
@@ -543,7 +545,7 @@ cp consola.ttf CascadiaMono.ttf</pre><button class="copy" type="button" data-cop
         </div>
       </li>
       </ol>
-      <p class="back"><a href="https://detritus78.github.io/">Back to the start</a></p>
+      <p class="back"><a href="../">Back to the main page</a></p>
     </div>
   </section>
   <section class="trouble" aria-labelledby="trouble-h">
@@ -558,7 +560,7 @@ cp consola.ttf CascadiaMono.ttf</pre><button class="copy" type="button" data-cop
       <div><dt>Wrong password</dt><dd>The first login made your account with the password you typed then. If you've forgotten it, ask the server's admin to reset it.</dd></div>
     </dl>
   </section>
-  <footer><p class="back"><a href="https://detritus78.github.io/">Project ACX home</a></p>AC:Unreal is made by <a href="https://thwargle.com/unreal/" target="_blank" rel="noopener">Thwargle</a>, Mattekar by <a href="https://mattekar.ac/" target="_blank" rel="noopener">lack</a>, Pyreal by <a href="https://pyrealclient.app/" target="_blank" rel="noopener">Jacob Johnston</a> and Rynth by <a href="https://rynth.aelrynth.com/" target="_blank" rel="noopener">Shooter</a>. The game files come from the emulator community's <a href="https://emulator.ac/how-to-play/" target="_blank" rel="noopener">how-to-play guide</a>. Project ACX runs on ACEmulator; its <a href="https://github.com/Detritus78/Project-ACX" target="_blank" rel="noopener">source code</a> is open (AGPL-3.0).</footer>
+  <footer><p class="back"><a href="../">Back to the main page</a></p>AC:Unreal is made by <a href="https://thwargle.com/unreal/" target="_blank" rel="noopener">Thwargle</a>, Mattekar by <a href="https://mattekar.ac/" target="_blank" rel="noopener">lack</a>, Pyreal by <a href="https://pyrealclient.app/" target="_blank" rel="noopener">Jacob Johnston</a> and Rynth by <a href="https://rynth.aelrynth.com/" target="_blank" rel="noopener">Shooter</a>. The game files come from the emulator community's <a href="https://emulator.ac/how-to-play/" target="_blank" rel="noopener">how-to-play guide</a>. Project ACX runs on ACEmulator; its <a href="https://github.com/Detritus78/Project-ACX" target="_blank" rel="noopener">source code</a> is open (AGPL-3.0).</footer>
 </div>
 <script>
 document.querySelectorAll('.copy').forEach(function (btn) {

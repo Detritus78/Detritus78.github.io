@@ -13,8 +13,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 DRAFTS = pathlib.Path.home() / "Work/ac/wiki-drafts"
 # (source page body, output, where the body starts)
 PAGES = [
+    (DRAFTS / "acx-home.html", HERE / "index.html", '<div class="page">'),   # 2026-12-10: the main page
+    (DRAFTS / "acx-commands.html", HERE / "commands/index.html", '<div class="page">'),
     (DRAFTS / "acx-join-guide.html", HERE / "join/index.html", '<div class="page">'),
-    (DRAFTS / "acx-kill-tasks.html", HERE / "kill-tasks/index.html", '<h1>'),   # 2026-11-29: the kill task list
+    (DRAFTS / "acx-kill-tasks.html", HERE / "kill-tasks/index.html", '<p class="home">'),   # 2026-11-29: the kill task list
 ]
 
 for source, out, marker in PAGES:

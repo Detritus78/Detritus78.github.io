@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>ACX Commands</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --fg: #1d1f2b;
+  --muted: #5a5f72;
+  --rule: #d5d8e0;
+  --accent: #5a3fae;        /* portal violet */
+  --accent-soft: #e7e1f6;
+  --gold: #8a6a1f;
+  --font-display: "IM Fell English SC", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12131c; --surface: #1b1d2a; --fg: #e6e3da; --muted: #a3a6b8; --rule: #2e3142;
+    --accent: #a98cf0; --accent-soft: #2a2440; --gold: #d4b25e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12131c; --surface: #1b1d2a; --fg: #e6e3da; --muted: #a3a6b8; --rule: #2e3142;
+  --accent: #a98cf0; --accent-soft: #2a2440; --gold: #d4b25e; color-scheme: dark;
+}
+
+
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--font-body); }
+.page { max-width: 44rem; margin: 0 auto; padding-block: 3.5rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 2.75rem; }
+header { display: grid; gap: .8rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+h1 { font: 400 clamp(2.3rem, 7vw, 3.4rem)/1 var(--font-display); margin: 0; }
+h2 { font: 400 1.55rem/1.2 var(--font-display); margin: 0; }
+.lede { margin: 0; font-size: 1.15rem; max-width: 34rem; }
+.go { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .7rem; }
+.btn { font-weight: 700; text-decoration: none; border-radius: 8px; padding: .65rem 1.4rem; border: 1px solid var(--accent); color: var(--accent); }
+.btn.main { background: var(--accent); color: var(--bg); }
+.btn:hover { text-decoration: underline; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+section { display: grid; gap: 1.25rem; }
+.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.4rem 2rem; }
+.item { border-top: 1px solid var(--rule); padding-top: .9rem; }
+.item h3 { margin: 0 0 .25rem; font-size: 1.08rem; }
+.item p { margin: 0; color: var(--muted); }
+footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .9rem; color: var(--muted); }
+
+.home { margin: 0; font-weight: 700; }
+.jump { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+section { scroll-margin-top: 1rem; gap: .6rem; }
+dl { margin: 0; }
+dl > div { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: .2rem 1.25rem; padding: .55rem 0; border-top: 1px solid var(--rule); }
+dt { font: 500 .95rem/1.7 var(--font-mono); color: var(--accent); overflow-wrap: anywhere; }
+dd { margin: 0; }
+@media (max-width: 36rem) { dl > div { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="home"><a href="../">← Project ACX</a></p>
+    <h1>Server commands</h1>
+    <p class="lede">Commands that Project ACX adds to the game. Type them in chat, and replace anything in &lt;brackets&gt; with your own.</p>
+    <nav class="jump" aria-label="Sections"><a href="#qol">Quality of life</a> <a href="#storage">Bank and storage</a> <a href="#hunting">Hunting</a> <a href="#jobs">Jobs, contracts and quests</a> <a href="#crafting">Crafting</a> <a href="#death">Death and ghosts</a> <a href="#social">Friends and rankings</a> <a href="#fun">Just for fun</a></nav>
+  </header>
+  <section id="qol" aria-labelledby="qol-h">
+    <h2 id="qol-h">Quality of life</h2>
+    <dl>
+      <div><dt>/sort</dt><dd>Organizes each pack by type: money, weapons, armor, jewelry, gems and so on.</dd></div>
+      <div><dt>/sort value</dt><dd>Sorts each pack with the most valuable items first.</dd></div>
+      <div><dt>/sort damage</dt><dd>Sorts each pack with the strongest weapons first.</dd></div>
+      <div><dt>/sort burden</dt><dd>Sorts each pack with the heaviest items first.</dd></div>
+      <div><dt>/mr</dt><dd>Recalls you to your allegiance's mansion.</dd></div>
+      <div><dt>/fi</dt><dd>Fixes items and creatures that have gone invisible.</dd></div>
+      <div><dt>/fso</dt><dd>Fixes an off-hand item icon that's stuck as wielded.</dd></div>
+    </dl>
+  </section>
+  <section id="storage" aria-labelledby="storage-h">
+    <h2 id="storage-h">Bank and storage</h2>
+    <dl>
+      <div><dt>/b</dt><dd>Shows your bank balance. Your bank goes everywhere with you, and /bank works too.</dd></div>
+      <div><dt>/b d a</dt><dd>Deposits all the money you carry: pyreals, trade notes and other currencies.</dd></div>
+      <div><dt>/b w &lt;amount&gt;</dt><dd>Takes out pyreals.</dd></div>
+      <div><dt>/b w n MMD</dt><dd>Takes out a 250,000 note. MM, MD, M, D and C notes work too.</dd></div>
+      <div><dt>/b t &lt;amount&gt; &lt;name&gt;</dt><dd>Sends pyreals to another player.</dd></div>
+      <div><dt>/b t marks &lt;amount&gt; &lt;name&gt;</dt><dd>Sends ACX Marks to another player.</dd></div>
+      <div><dt>/b t all &lt;name&gt;</dt><dd>Sends everything in your bank to another player.</dd></div>
+      <div><dt>/vault</dt><dd>Shows the vaults you lease in Concordia.</dd></div>
+      <div><dt>/vault storage add &lt;name&gt;</dt><dd>Lets another character open your vaults without a key. Use remove to undo it.</dd></div>
+      <div><dt>/vault abandon</dt><dd>Gives up a vault. What's inside stays for the next person.</dd></div>
+    </dl>
+  </section>
+  <section id="hunting" aria-labelledby="hunting-h">
+    <h2 id="hunting-h">Hunting</h2>
+    <dl>
+      <div><dt>/tar</dt><dd>Shows how your experience is holding up where you're hunting. It fades if you hunt the same monsters in the same spot for too long.</dd></div>
+      <div><dt>/xph</dt><dd>Shows your experience per hour, kills and time spent fighting.</dd></div>
+      <div><dt>/xph reset</dt><dd>Starts that count over from now.</dd></div>
+      <div><dt>/invasion</dt><dd>Shows the town invasion going on, if there is one.</dd></div>
+      <div><dt>/explored</dt><dd>Shows how much of Dereth you've explored.</dd></div>
+    </dl>
+  </section>
+  <section id="jobs" aria-labelledby="jobs-h">
+    <h2 id="jobs-h">Jobs, contracts and quests</h2>
+    <dl>
+      <div><dt>/job</dt><dd>Lists the town jobs you've taken.</dd></div>
+      <div><dt>/job take &lt;number&gt;</dt><dd>Takes a job while you're standing by a job board or Job Runner.</dd></div>
+      <div><dt>/job drop &lt;number&gt;</dt><dd>Drops a job.</dd></div>
+      <div><dt>/contract</dt><dd>Lists your dungeon contracts. Town Criers hand them out.</dd></div>
+      <div><dt>/contract drop &lt;number&gt;</dt><dd>Drops a contract.</dd></div>
+      <div><dt>/sc &lt;number&gt;</dt><dd>Shares a contract with your fellowship.</dd></div>
+      <div><dt>/timers</dt><dd>Lists the quest timers you're waiting on, soonest first.</dd></div>
+    </dl>
+  </section>
+  <section id="crafting" aria-labelledby="crafting-h">
+    <h2 id="crafting-h">Crafting</h2>
+    <dl>
+      <div><dt>/guarantees</dt><dd>Shows how long your crafting guarantee scrolls have left.</dd></div>
+    </dl>
+  </section>
+  <section id="death" aria-labelledby="death-h">
+    <h2 id="death-h">Death and ghosts</h2>
+    <dl>
+      <div><dt>/ghost</dt><dd>Shows how long you have left as a ghost.</dd></div>
+      <div><dt>/release</dt><dd>Stops waiting for a rescue and sends you to your lifestone.</dd></div>
+      <div><dt>/ls</dt><dd>Recalls you to your lifestone. As a ghost, it works the same as /release.</dd></div>
+    </dl>
+  </section>
+  <section id="social" aria-labelledby="social-h">
+    <h2 id="social-h">Friends and rankings</h2>
+    <dl>
+      <div><dt>/who</dt><dd>Lists who in your allegiance is online.</dd></div>
+      <div><dt>/offlineswear &lt;name&gt;</dt><dd>Swears allegiance to one of your own characters that's offline.</dd></div>
+      <div><dt>/top</dt><dd>Shows the leaderboards.</dd></div>
+      <div><dt>/top wealth</dt><dd>Shows the top 10 on one board: wealth, jobs, deaths, monsters or explored.</dd></div>
+    </dl>
+  </section>
+  <section id="fun" aria-labelledby="fun-h">
+    <h2 id="fun-h">Just for fun</h2>
+    <dl>
+      <div><dt>/tip</dt><dd>Tips the cow you've selected. Ask Dwennon why.</dd></div>
+      <div><dt>/tip count</dt><dd>Shows how many cows you've tipped.</dd></div>
+    </dl>
+  </section>
+  <footer><a href="../">Back to the main page</a></footer>
+</div>
+</body>
+</html>
