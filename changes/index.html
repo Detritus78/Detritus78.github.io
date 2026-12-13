@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>What's different on ACX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --fg: #1d1f2b;
+  --muted: #5a5f72;
+  --rule: #d5d8e0;
+  --accent: #5a3fae;        /* portal violet */
+  --accent-soft: #e7e1f6;
+  --gold: #8a6a1f;
+  --font-display: "IM Fell English SC", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12131c; --surface: #1b1d2a; --fg: #e6e3da; --muted: #a3a6b8; --rule: #2e3142;
+    --accent: #a98cf0; --accent-soft: #2a2440; --gold: #d4b25e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12131c; --surface: #1b1d2a; --fg: #e6e3da; --muted: #a3a6b8; --rule: #2e3142;
+  --accent: #a98cf0; --accent-soft: #2a2440; --gold: #d4b25e; color-scheme: dark;
+}
+
+
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--font-body); }
+.page { max-width: 44rem; margin: 0 auto; padding-block: 3.5rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 2.75rem; }
+header { display: grid; gap: .8rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+h1 { font: 400 clamp(2.3rem, 7vw, 3.4rem)/1 var(--font-display); margin: 0; }
+h2 { font: 400 1.55rem/1.2 var(--font-display); margin: 0; }
+.lede { margin: 0; font-size: 1.15rem; max-width: 34rem; }
+.go { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .7rem; }
+.btn { font-weight: 700; text-decoration: none; border-radius: 8px; padding: .65rem 1.4rem; border: 1px solid var(--accent); color: var(--accent); }
+.btn.main { background: var(--accent); color: var(--bg); }
+.btn:hover { text-decoration: underline; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+section { display: grid; gap: 1.25rem; }
+.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.4rem 2rem; }
+.item { border-top: 1px solid var(--rule); padding-top: .9rem; }
+.item h3 { margin: 0 0 .25rem; font-size: 1.08rem; }
+.item p { margin: 0; color: var(--muted); }
+footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-size: .9rem; color: var(--muted); }
+
+.home { margin: 0; font-weight: 700; }
+.jump { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+section { scroll-margin-top: 1rem; gap: .6rem; }
+dl { margin: 0; }
+dl > div { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: .2rem 1.25rem; padding: .55rem 0; border-top: 1px solid var(--rule); }
+dt { font: 500 .95rem/1.7 var(--font-mono); color: var(--accent); overflow-wrap: anywhere; }
+dd { margin: 0; }
+@media (max-width: 36rem) { dl > div { grid-template-columns: minmax(0, 1fr); } }
+dl > div { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
+dt { font: 700 1rem/1.6 var(--font-body); color: var(--fg); }
+dd { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="home"><a href="../">← Project ACX</a></p>
+    <h1>What's different</h1>
+    <p class="lede">How Project ACX differs from end-of-retail Asheron's Call.</p>
+    <nav class="jump" aria-label="Sections"><a href="#skills-and-classes">Skills and classes</a> <a href="#leveling-and-fellowships">Leveling and fellowships</a> <a href="#death">Death</a> <a href="#money-and-economy">Money and economy</a> <a href="#things-to-do">Things to do</a> <a href="#concordia-travel-and-storage">Concordia, travel and storage</a> <a href="#loot-and-crafting">Loot and crafting</a> <a href="#quality-of-life">Quality of life</a> <a href="#player-killing">Player killing</a> <a href="#commands">Commands</a></nav>
+  </header>
+  <section id="skills-and-classes" aria-labelledby="skills-and-classes-h">
+    <h2 id="skills-and-classes-h">Skills and classes</h2>
+    <dl>
+      <div><dt>Free trade skills</dt><dd>Cooking and the four Tinkering skills trained free at first login.</dd></div>
+      <div><dt>Free resets up to level 20</dt><dd>Skill and attribute reset gems with no wait until level 20; respec heads and gems in Concordia.</dd></div>
+      <div><dt>Fresh start trainers</dt><dd>Up to level 20, the Thrown Weapons and Alchemist trainers by Holtburg&#x27;s lifestone offer a one-time reset into their class.</dd></div>
+      <div><dt>Alchemist class</dt><dd>Specialize Alchemy to throw eternal bombs, area-of-effect grenades. Each blast also hits up to 3 more monsters within 3.5 m, then leaves everything it hit vulnerable to that bomb&#x27;s damage type (the Nether bomb puts on Imperil instead). Obsidian salvage adds bomb Potency.</dd></div>
+      <div><dt>Thrown weapons reworked</dt><dd>Eternal, balanced to bows, atlatls and crossbows, elemental from loot tier 1, as common as bows, damage type shown on appraisal.</dd></div>
+      <div><dt>Fighting style perks</dt><dd>Any one-handed melee weapon with nothing in the off hand swings and refills the power bar faster and gives better melee and missile defense. Two-handed weapons get a higher critical hit chance. Two-handed spears pierce through to the monster behind your target. Dual wield is true dual wield: on every attack your other weapon strikes too, with its own damage type, crits, rending and spells.</dd></div>
+      <div><dt>Light and Finesse brought up</dt><dd>They hit close to Heavy weapons. Every role you want to play, including ones you never tried, is fully playable and competitive all the way to the endgame.</dd></div>
+      <div><dt>No heritage or rank requirements</dt><dd>Removed from items.</dd></div>
+    </dl>
+  </section>
+  <section id="leveling-and-fellowships" aria-labelledby="leveling-and-fellowships-h">
+    <h2 id="leveling-and-fellowships-h">Leveling and fellowships</h2>
+    <dl>
+      <div><dt>T.A.R. (Type, Area, Rest)</dt><dd>Kill XP slowly drops the longer you farm the same monster type, the same dungeon or area, or without a break, and each part recovers on its own (a farmed monster type in about 3 days). Loot is never reduced, only XP. It keeps any one player from camping a dungeon for XP and rewards exploring new places. Turn-ins work the same way: handing in a lot of the same item at once pays less each time, and it recovers within the hour. /tar shows where you stand.</dd></div>
+      <div><dt>Turn-in timers</dt><dd>Olthoi pincer, Eater jaw and Tusker tusk turn-ins are weekly. The Carenzi Plague (the Diseased Carenzi Liver) can be done once every 20 hours instead of every 2 hours.</dd></div>
+      <div><dt>Fellowship sharing</dt><dd>Fellows share XP evenly within the same level band: 1-25, 26-50, 51-75, 76-100, 101-125, 126-150 and 151-180, whatever the gap inside the band. Across a band edge, fellows within 5 levels still share (a 23 with a 28). From level 181, fellows within 20 levels of each other share. A fellow outside those rules still shares any kill of a monster no more than 15 levels above them, so a veteran can hunt with newer players. Fellows&#x27; kills count toward your kill tasks. Mules never share.</dd></div>
+      <div><dt>Catch-up bonus</dt><dd>Characters 30+ levels behind the leaders earn 50% more kill and quest XP, fading out within 10 levels.</dd></div>
+      <div><dt>Patron XP</dt><dd>Patrons get half XP from vassals; hunting together passes kill XP up in full; patron must be your level or higher.</dd></div>
+      <div><dt>Dungeon level changes</dt><dd>Martinate Holding is guarded by Virindi experiments, tougher than they look and worth more XP. Asuger Temple&#x27;s Berserkers are level 20 Ogres.</dd></div>
+    </dl>
+  </section>
+  <section id="death" aria-labelledby="death-h">
+    <h2 id="death-h">Death</h2>
+    <dl>
+      <div><dt>No drop</dt><dd>Dying to a monster drops no items, except rares: the ones that always dropped in retail, and every rare weapon and armor piece, so have a backup plan or risk it. No pyreals drop.</dd></div>
+      <div><dt>Vitae</dt><dd>No vitae below level 10; retail vitae from level 10.</dd></div>
+      <div><dt>Ghosts and revive scrolls</dt><dd>From level 10, when you die you wait as a ghost by your corpse for 5 minutes. Only another player can bring you back, with a Revive Scroll, and being revived also removes the vitae from that death.</dd></div>
+    </dl>
+  </section>
+  <section id="money-and-economy" aria-labelledby="money-and-economy-h">
+    <h2 id="money-and-economy-h">Money and economy</h2>
+    <dl>
+      <div><dt>No coin drops</dt><dd>Monsters drop no coins.</dd></div>
+      <div><dt>Bank anywhere</dt><dd>Your bank works anywhere. It holds pyreals, trade notes (as pyreals), ACX Marks and other currencies. Vendors take payment from it and pay into it, and you can send from it to another character&#x27;s bank.</dd></div>
+      <div><dt>Town reputation</dt><dd>Each town&#x27;s vendors pay more for your loot the more you trade with that town.</dd></div>
+      <div><dt>ACX Marks and the Mark Trader</dt><dd>Earned from jobs, contracts, exploration, fishing, invasions; spent on eternal gear, recall runes, Infinite Ivory/Leather and more.</dd></div>
+      <div><dt>Leaderboards</dt><dd>Wealth, jobs, deaths, monsters and exploration boards (/top).</dd></div>
+    </dl>
+  </section>
+  <section id="things-to-do" aria-labelledby="things-to-do-h">
+    <h2 id="things-to-do-h">Things to do</h2>
+    <dl>
+      <div><dt>Job boards</dt><dd>A board by every Town Crier lists the nearby quests you haven&#x27;t finished. Take one with /job take at the board; read the board again once it&#x27;s done to be paid pyreals, experience and an ACX Mark.</dd></div>
+      <div><dt>Dungeon contracts</dt><dd>3 a day from Town Criers, matched to your level, sending you to dungeons you haven&#x27;t explored first, with kill targets that really spawn there. Once your 3 are taken, a Town Crier gives you a lead to another unexplored dungeon, one at a time: it pays nothing itself, but its exploration marker pays as usual. /sc shares one of your contracts with your fellowship. Shared with a fellow above your level range, it makes them your escort: they get the contract gem, and an ACX Mark when you finish it together (up to 3 a day).</dd></div>
+      <div><dt>Exploration markers</dt><dd>About 470 dungeons pay XP and a Mark at their deepest point.</dd></div>
+      <div><dt>Town invasions</dt><dd>The enemies are bolder and stronger now. They attack towns without warning, so always be prepared. The leaders of these attacks carry ACX Marks, used to buy special items on this server.</dd></div>
+      <div><dt>Fishing and the gambling hall</dt><dd>Fishing is great again! You never know what you might snag on your line. In Concordia&#x27;s gambling hall, the dealers have worked hard to find new prizes.</dd></div>
+      <div><dt>Gambling chests &amp; more!</dt><dd>Can be found in Concordia&#x27;s basement, beside the second floor portal.</dd></div>
+      <div><dt>Dungeon access and respawns</dt><dd>Domino&#x27;s Folly portal by Cragstone, solo Tenkarrdun loop, Black Spawn Den every 5 min, Empyrean portals in Xarabydun, Crystalline Portal summonable.</dd></div>
+    </dl>
+  </section>
+  <section id="concordia-travel-and-storage" aria-labelledby="concordia-travel-and-storage-h">
+    <h2 id="concordia-travel-and-storage-h">Concordia, travel and storage</h2>
+    <dl>
+      <div><dt>Concordia hub</dt><dd>Replaces the Marketplace and Town Network; portal room to every town; old network portals lead there.</dd></div>
+      <div><dt>No one stranded in portal space</dt><dd>Portal fixes and safe logins mid-portal.</dd></div>
+      <div><dt>Leased vaults</dt><dd>Leased vaults are found in Concordia, rent required every 30 days. One per IP.</dd></div>
+      <div><dt>Mules</dt><dd>The Mule Master, in Concordia&#x27;s arrival room beside the Vault Keeper, turns a level 10 or lower character into a storage-only mule with eight 36-slot bags.</dd></div>
+      <div><dt>Eternal recall items</dt><dd>The Concordia Portal Gem and recall runes come in eternal versions: no components, instant, nothing to fizzle, and any character can use them, no Item Magic or recall spells needed.</dd></div>
+      <div><dt>Concordia shops</dt><dd>Garbage barrels, Pawn Shopkeep kits, Vault Keeper and Mule Master.</dd></div>
+      <div><dt>Housing</dt><dd>Apartments, cottages and villas gone; mansions stay.</dd></div>
+    </dl>
+  </section>
+  <section id="loot-and-crafting" aria-labelledby="loot-and-crafting-h">
+    <h2 id="loot-and-crafting-h">Loot and crafting</h2>
+    <dl>
+      <div><dt>Weapon tags and mutations</dt><dd>Loot weapons and casters can roll extra effects: Armor Cleaving, Biting Strike or Crushing Blow (casters an elemental cleave instead), and slayers against one creature type. Shields can roll Magic Absorbing. Each shows as a tag after the name, like Fire Javelin [AC][Olthoi].</dd></div>
+      <div><dt>Nether weapons</dt><dd>Nether weapons for every class and weapon type drop as loot.</dd></div>
+      <div><dt>Rare swap vendors</dt><dd>Trade a rare weapon for a coin and spend it on the rare weapon you want; rare armor and jewelry the same way, with their own coin.</dd></div>
+      <div><dt>Quest weapons and armor</dt><dd>Untinkerable quest and named weapons take one imbue and 2 spell transfers. Quest armor, quest clothing and Explorer Society gear take 2 spell transfers.</dd></div>
+      <div><dt>Isparian and Atlan stones</dt><dd>Stones are kept when you use them: one stone upgrades any number of your own Atlan and Isparian weapons and Shadow armor. Each new Atlan is forged with Armor Rending, Critical Strike or Crippling Blow, kept through every stone change along with its imbues and spell transfers. Minor stones add only the element; Major, Black Fire and Enhanced stones add element and cleave. Atlans take no rending imbue.</dd></div>
+      <div><dt>Element change and imbues</dt><dd>Salvage changes a weapon&#x27;s element once. A failed imbue destroys the salvage bag, not the weapon, so imbue those perfect drops without fear.</dd></div>
+      <div><dt>Spell extraction and transfers</dt><dd>Mage shops sell extraction scrolls (I to VII). One destroys a loot item and turns one of its spells of that level into a transfer scroll, named by school. A transfer scroll adds its spell to an item in your pack (not wielded): loot items take one per 2 points of workmanship (robes twice that), quest gear 2, cloaks none. Each transfer raises the Arcane Lore requirement, shown before you confirm. Retained items and quest gear can&#x27;t be extracted. Casts on strike stay on the items that come with them: they can&#x27;t be extracted, added or changed.</dd></div>
+      <div><dt>Salvage changes</dt><dd>A 120-slot Salvage Barrel. Silk adds armor to shirts and pants. Unused gem salvages got new jobs (element and damage type changes, lower Arcane Lore) and drop more often in high-tier loot. Salvaging melee weapons can yield Obsidian, the bomb salvage. Bag colors show which tinkering skill uses them.</dd></div>
+      <div><dt>Crafting help</dt><dd>A Scroll of Sure Alchemy or Sure Cooking from a mage shop makes every craft of that kind succeed for 10 minutes. If you&#x27;ve turned on the crafting success chance option, the craft window also warns you before a craft that can fail or makes something you can&#x27;t wield.</dd></div>
+      <div><dt>Cheap tailoring</dt><dd>Tailoring kits, layering tools and armor reduction tools are affordable now at the four tailors.</dd></div>
+    </dl>
+  </section>
+  <section id="quality-of-life" aria-labelledby="quality-of-life-h">
+    <h2 id="quality-of-life-h">Quality of life</h2>
+    <dl>
+      <div><dt>Stamina and mana kits</dt><dd>Lesser stamina and mana kits sold at healers.</dd></div>
+      <div><dt>One-click healing</dt><dd>Double-click a kit to use it on your selected player or yourself.</dd></div>
+      <div><dt>Potion cooldowns</dt><dd>Health, stamina and mana potions each share a 3-second cooldown with others of their kind.</dd></div>
+      <div><dt>Smarter monsters</dt><dd>Monsters path around walls (off in some dungeons).</dd></div>
+      <div><dt>Logins</dt><dd>Any number of characters can log in and sit in Concordia; up to 3 per IP can be out in the world at once. Account names ignore capitals.</dd></div>
+    </dl>
+  </section>
+  <section id="player-killing" aria-labelledby="player-killing-h">
+    <h2 id="player-killing-h">Player killing</h2>
+    <dl>
+      <div><dt>PK is allowed, not balanced</dt><dd>Project ACX is a PvE server. You can go PK, but PvP isn&#x27;t balanced or supported: classes and gear are tuned for monsters only. A death to another player drops items as in retail, except component and gem pouches and what&#x27;s in them.</dd></div>
+    </dl>
+  </section>
+  <section id="commands" aria-labelledby="commands-h">
+    <h2 id="commands-h">Commands</h2>
+    <dl>
+      <div><dt>Player commands</dt><dd>Many custom commands. See the website for the complete list: <a href="https://detritus78.github.io/commands/">https://detritus78.github.io/commands/</a></dd></div>
+    </dl>
+  </section>
+</div>
+</body>
+</html>
