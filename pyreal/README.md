@@ -13,12 +13,8 @@ Pyreal reads the list each time you enter the world.
 ## Weakness table (Auto-Combat)
 
 `weakness.tsv` tells Pyreal's Auto-Combat (RynthSuite) which element, weapon or bomb gets through best on each monster,
-with Project ACX's nether resistances (most monsters 0.86, Rynthids 1.25) instead of retail's. Add this line to the same
-world in `worlds.json`:
-
-    "weakness_table": "https://detritus78.github.io/pyreal/weakness.tsv",
-
-Pyreal fetches it at login and every ten minutes.
+with Project ACX's nether resistances (most monsters 0.86, Rynthids 1.25) instead of retail's. Pyreal reads a world's
+table only from its server-list entry (`weakness_table`); a world added by hand in `worlds.json` can't name one yet.
 
 ## Sources
 
