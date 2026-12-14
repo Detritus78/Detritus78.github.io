@@ -10,6 +10,16 @@ To use it, close Pyreal, open `worlds.json` in Pyreal's settings folder (Windows
 
 Pyreal reads the list each time you enter the world.
 
+## Weakness table (Auto-Combat)
+
+`weakness.tsv` tells Pyreal's Auto-Combat (RynthSuite) which element, weapon or bomb gets through best on each monster,
+with Project ACX's nether resistances (most monsters 0.86, Rynthids 1.25) instead of retail's. Add this line to the same
+world in `worlds.json`:
+
+    "weakness_table": "https://detritus78.github.io/pyreal/weakness.tsv",
+
+Pyreal fetches it at login and every ten minutes.
+
 ## Sources
 
 - `places.tsv` is Pyreal's End of Retail place list (MIT License, Copyright (c) 2026 the dereth contributors,
@@ -17,3 +27,5 @@ Pyreal reads the list each time you enter the world.
 - The atlas ships with AC:Unreal (AGPL-3.0, https://thwargle.com/unreal/). It holds navigation data from
   Warcry's Crossroads of Dereth, with later additions by DarkTorizo and town updates from the Asheron's Call wiki.
 - Built by Project ACX's `pyreal_places.py`.
+- `weakness.tsv` is Pyreal's End of Retail weakness table (MIT License, Copyright (c) 2026 the dereth contributors) with
+  Project ACX's nether rule applied, built by Project ACX's `pyreal_weakness_acx.py`.
