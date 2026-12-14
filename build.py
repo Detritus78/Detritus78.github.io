@@ -16,7 +16,6 @@ PAGES = [
     (DRAFTS / "acx-home.html", HERE / "index.html", '<div class="page">'),   # 2026-12-10: the main page
     (DRAFTS / "acx-commands.html", HERE / "commands/index.html", '<div class="page">'),
     (DRAFTS / "acx-changes.html", HERE / "changes/index.html", '<div class="page">'),   # 2026-12-13: what's different
-    (DRAFTS / "acx-changelog.html", HERE / "changelog/index.html", '<div class="page">'),   # 2026-12-14: changelog
     (DRAFTS / "acx-join-guide.html", HERE / "join/index.html", '<div class="page">'),
     (DRAFTS / "acx-kill-tasks.html", HERE / "kill-tasks/index.html", '<p class="home">'),   # 2026-11-29: the kill task list
 ]
